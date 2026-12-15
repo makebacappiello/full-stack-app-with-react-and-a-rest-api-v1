@@ -1,11 +1,18 @@
-import { useState, useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useContext, useState, useEffect } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
 
 import ReactMarkdown from "react-markdown";
+import UserContext from "../context/UserContext";
 
 const CourseDetail = () => {
   //reads the id from the url
   const { id } = useParams();
+
+  //pulls out the signed in user from context
+  const { authUser } = useContext(UserContext);
+
+  //sends the user to another page
+  const navigate = useNavigate();
   //the course starts at nothing b/c this is one object not a list
   const [course, setCourse] = useState(null);
 
@@ -23,6 +30,33 @@ const CourseDetail = () => {
     //fetch again whenever id changes
   }, [id]);
 
+  //runs when the delete course button is clicked
+  const handleDelete = async () => {
+    //encodes the user's email and password for basic auth
+    const encodedCredentials = btoa(
+      `${authUser?.emailAddress}:${authUser?.password}`
+    );
+
+    try {
+      //sends a delete request for this course, with the user's credentials in the header
+      const response = await fetch(`http://localhost:5000/api/courses/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Basic ${encodedCredentials}`,
+        },
+      });
+
+      //204 means the course was deleted, so it returns them to the homepage
+      if (response.status === 204) {
+        navigate("/");
+      } else {
+        throw new Error();
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   //shows ...loading until the data arrives
   if (!course) {
     return <p className="wrap">Loading...</p>;
@@ -35,7 +69,7 @@ const CourseDetail = () => {
           <Link className="button" to={`/courses/${id}/update`}>
             Update Course
           </Link>
-          <button className="button" type="button">
+          <button className="button" type="button" onClick={handleDelete}>
             Delete Course
           </button>
           <Link className="button button-secondary" to="/">
