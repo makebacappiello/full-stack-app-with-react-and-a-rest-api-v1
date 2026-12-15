@@ -66,12 +66,17 @@ const CourseDetail = () => {
     <main>
       <div className="actions--bar">
         <div className="wrap">
-          <Link className="button" to={`/courses/${id}/update`}>
-            Update Course
-          </Link>
-          <button className="button" type="button" onClick={handleDelete}>
-            Delete Course
-          </button>
+          {/*only shows update and delete if the signed in user owns this course*/}
+          {authUser && authUser.id === course.userId && (
+            <>
+              <Link className="button" to={`/courses/${id}/update`}>
+                Update Course
+              </Link>
+              <button className="button" type="button" onClick={handleDelete}>
+                Delete Course
+              </button>
+            </>
+          )}
           <Link className="button button-secondary" to="/">
             Return to List
           </Link>
