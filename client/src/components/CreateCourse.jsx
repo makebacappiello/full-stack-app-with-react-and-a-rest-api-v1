@@ -1,5 +1,7 @@
 import { useContext, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+import ValidationErrors from "./ValidationErrors";
 import UserContext from "../context/UserContext";
 
 const CreateCourse = () => {
@@ -76,17 +78,7 @@ const CreateCourse = () => {
       <div className="wrap">
         <h2>Create Course</h2>
 
-        {/* only shows the error box if there are validation errors */}
-        {errors.length > 0 && (
-          <div className="validation--errors">
-            <h3>Validation Errors</h3>
-            <ul>
-              {errors.map((error, i) => (
-                <li key={i}>{error}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ValidationErrors errors={errors} />
 
         <form onSubmit={handleSubmit}>
           <div className="main--flex">

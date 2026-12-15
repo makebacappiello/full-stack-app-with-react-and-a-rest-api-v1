@@ -1,6 +1,7 @@
 import { useContext, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
+import ValidationErrors from "./ValidationErrors";
 import UserContext from "../context/UserContext";
 
 const UserSignIn = () => {
@@ -44,16 +45,7 @@ const UserSignIn = () => {
       <div className="form--centered">
         <h2>Sign In</h2>
 
-        {errors.length > 0 && (
-          <div className="validation--errors">
-            <h3>Validation Errors</h3>
-            <ul>
-              {errors.map((error, i) => (
-                <li key={i}>{error}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ValidationErrors errors={errors} />
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="emailAddress">Email Address</label>

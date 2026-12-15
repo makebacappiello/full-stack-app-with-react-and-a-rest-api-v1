@@ -1,5 +1,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
+import ValidationErrors from "./ValidationErrors";
 import UserContext from "../context/UserContext";
 
 const UpdateCourse = () => {
@@ -102,17 +104,7 @@ const UpdateCourse = () => {
       <div className="wrap">
         <h2>Update Course</h2>
 
-        {/* only shows the error box if there are validation errors */}
-        {errors.length > 0 && (
-          <div className="validation--errors">
-            <h3>Validation Errors</h3>
-            <ul>
-              {errors.map((error, i) => (
-                <li key={i}>{error}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <ValidationErrors errors={errors} />
 
         {/* defaultValue fills each field with the course's current info and still lets the user edit it */}
         <form onSubmit={handleSubmit}>
