@@ -12,7 +12,7 @@ const UserSignIn = () => {
   const password = useRef(null);
   const [errors, setErrors] = useState([]);
 
-  //when the user clicks sign the page should reload, put together the email/password into credentials...
+  //when the user clicks sign in, stop the page from reloading and put together the email/password into credentials...
   const handleSubmit = async (event) => {
     event.preventDefault();
 
